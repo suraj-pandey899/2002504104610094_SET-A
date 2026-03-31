@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do List</title>
+</head>
+<body>
+
+<h2>To-Do List App</h2>
+
+<form action="/add" method="POST">
+    <input type="text" name="task" placeholder="Enter task">
+    <button type="submit">Add</button>
+</form>
+
+<ul>
+    {% for task in tasks %}
+    <li>
+        {{ task }}
+
+        <!-- Delete -->
+        <a href="/delete/{{ loop.index0 }}">Delete</a>
+
+        <!-- Update -->
+        <form action="/update/{{ loop.index0 }}" method="POST" style="display:inline;">
+            <input type="text" name="updated_task" placeholder="Update task">
+            <button type="submit">Update</button>
+        </form>
+    </li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>
